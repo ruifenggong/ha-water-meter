@@ -11,6 +11,8 @@ Shared attributes include the meter month, previous reading, payment status and 
 When the API fails, entities become `unavailable` instead of reporting 0.
 
 Unofficial project, not affiliated with the service operator. Endpoint paths and fields were
-checked against the public web frontend on 2026-12-31; live account validation is still pending.
+checked against the public web frontend on 2026-12-31; a neighbour confirmed live login and all
+four sensor readings on the same day. Multi-account, re-authentication and long-term token
+refresh remain unverified.
 
 Safety: read-only queries only; no payment, account changes, device control, captcha bypass or third-party data transfer. Requests go only to watergdd.com.

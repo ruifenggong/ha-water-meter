@@ -7,8 +7,9 @@ account phone number and password, read the latest meter record, and expose read
 usage and charges. Install via HACS (custom repository) or manually.
 
 > **Status**: Endpoint paths and fields were checked against the service's public web frontend on
-> 2026-12-31. The maintainer has not yet been able to test with a real account, so live login and
-> data retrieval are **unverified**. Compare the first values with the service's official channel.
+> 2026-12-31. A neighbour has tested this integration with a real account (feedback received
+> 2026-12-31): login worked and all four sensors showed readings. Multi-account selection,
+> re-authentication, long-term token refresh and future API changes are still unverified.
 > This project is not affiliated with or endorsed by the service operator, and the private web API
 > may change without notice.
 
@@ -129,8 +130,9 @@ API changes.
   implemented.
 - Only phone number + password login is supported (no WeChat OAuth or SMS login).
 - One config entry per user number; add the integration again for additional user numbers.
-- Endpoints and fields were checked against the web frontend on 2026-12-31 but not yet validated
-  with a live account; they may change.
+- Endpoints and fields were checked against the web frontend on 2026-12-31 and basic login and
+  readings were confirmed with a neighbour's live account; multi-account selection, re-authentication,
+  long-term token refresh and API changes still need observation.
 - The site certificate currently expires on 2027-01-08. Do not disable TLS verification if it
   lapses; wait for the operator to renew it.
 

@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Water Meter",
+        "description": "Enter the phone number and password of the water account (online service hall or the provider's WeChat account).",
+        "data": {
+          "phone_number": "Phone number",
+          "password": "Password"
+        }
+      },
+      "select_archive": {
+        "title": "Select account number",
+        "description": "This login has multiple water accounts. Select the one to add.",
+        "data": {
+          "archive_no": "Account number"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "Update the credentials for \"{archive}\".",
+        "data": {
+          "phone_number": "[%key:component::watergdd::config::step::user::data::phone_number%]",
+          "password": "[%key:component::watergdd::config::step::user::data::password%]"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid phone number or password",
+      "cannot_connect": "Unable to reach the water service, please try again later",
+      "unknown": "The water service returned an error, check the logs",
+      "no_archives": "No water account found for this login"
+    },
+    "abort": {
+      "already_configured": "This water account is already configured",
+      "reauth_successful": "Re-authentication successful",
+      "unknown": "This setup flow has expired, please start again"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling interval",
+        "description": "Meter readings change only after the meter is read; default is 1800 seconds.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "this_month_read": {
+        "name": "Current reading"
+      },
+      "really_use": {
+        "name": "Water used"
+      },
+      "total_water_fee": {
+        "name": "Water charge"
+      },
+      "sewage_fee": {
+        "name": "Sewage charge"
+      }
+    }
+  }
+}

@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
-import inspect
 import math
 import re
 from collections.abc import Mapping
@@ -342,14 +341,6 @@ class WatergddClient:
         )
         return parse_latest_reading(payload)
 
-    async def async_close(self) -> None:
-        close = getattr(self._session, "close", None)
-        if close is None:
-            return
-        result = close()
-        if inspect.isawaitable(result):
-            await result
-
     async def _ensure_login(self) -> None:
         if not self._token:
             await self.async_login()
@@ -364,7 +355,7 @@ class WatergddClient:
     ) -> Any:
         headers = {
             "Content-Type": "application/json",
-            "Accept": "application/json",
+            "Accept": "*/*",
             "User-Agent": USER_AGENT,
         }
         if token:

@@ -184,6 +184,13 @@ def main():
     check("S-12 提供选项流程", "OptionsFlow" in source_text["config_flow.py"])
     check("S-13 接口失败不回落为 0", "default_values" not in source_text["api.py"]
           and "return {\n            \"water_total_fee\": 0.0" not in source_text["api.py"])
+    check("S-14 使用共享会话且不手动关闭 HA aiohttp session",
+          "async_get_clientsession" in source_text["config_flow.py"]
+          and "async_close" not in source_text["config_flow.py"]
+          and "async_close" not in source_text["__init__.py"]
+          and "async_close" not in source_text["api.py"])
+    check("S-15 请求 Accept 头为 */*", '"Accept": "*/*"' in source_text["api.py"]
+          and '"Accept": "application/json"' not in source_text["api.py"])
 
     # ---- manifest 与翻译 ------------------------------------------------
     manifest = json.loads((SOURCE / "manifest.json").read_text(encoding="utf-8"))
@@ -324,8 +331,9 @@ def main():
     check("C-3 登录提交 md5 密码",
           login_body.get("password") == hashlib.md5(b"secret-pw").hexdigest()
           and "secret-pw" not in json.dumps(login_body))
-    check("C-4 查询请求带 token 与档案号",
-          session.calls[1]["headers"].get("token") == "tok-1"
+    check("C-4 请求带兼容 Accept、token 与档案号",
+          all(call["headers"].get("Accept") == "*/*" for call in session.calls)
+          and session.calls[1]["headers"].get("token") == "tok-1"
           and session.calls[1]["json"] == {"archNo": "A000000001"})
     check("C-5 查询结果一致", reading["total_water_fee"] == 12.25)
 
@@ -385,8 +393,8 @@ def main():
 
     session = FakeSession([])
     client = api.WatergddClient(session, "13800000000", "pw")
-    run(client.async_close())
-    check("C-16 关闭会话", session.closed)
+    check("C-16 客户端不主动关闭注入的会话",
+          not hasattr(client, "async_close") and not session.closed)
 
     # ---- 发布元数据 -----------------------------------------------------
     check("I-1 manifest 文档链接指向 GitHub", str(manifest.get("documentation", "")).startswith("https://github.com/"))

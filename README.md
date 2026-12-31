@@ -7,11 +7,11 @@ account phone number and password, read the latest meter record, and expose read
 usage and charges. Install via HACS (custom repository) or manually.
 
 > **Status**: Endpoint paths and fields were checked against the service's public web frontend on
-> 2026-12-31. A neighbour has tested this integration with a real account (feedback received
-> 2026-12-31): login worked and all four sensors showed readings. Multi-account selection,
-> re-authentication, long-term token refresh and future API changes are still unverified.
-> This project is not affiliated with or endorsed by the service operator, and the private web API
-> may change without notice.
+> 2026-12-31. A neighbour confirmed live login and all four sensor readings with a real account
+> after the request-header fix (feedback received 2026-12-31); version 2.0.2 includes that fix
+> plus the config-flow session cleanup. Multi-account selection, re-authentication, long-term
+> token refresh and future API changes are still unverified. This project is not affiliated with
+> or endorsed by the service operator, and the private web API may change without notice.
 
 ## Features
 
@@ -142,7 +142,7 @@ API changes.
 python3 -B tests/selftest_watergdd.py
 ```
 
-The offline self-test currently passes 89 checks. GitHub Actions additionally runs hassfest and
+The offline self-test currently passes 91 checks. GitHub Actions additionally runs hassfest and
 HACS validation.
 
 ```text

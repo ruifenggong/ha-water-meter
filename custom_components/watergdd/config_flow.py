@@ -14,7 +14,7 @@ from homeassistant.config_entries import (
     OptionsFlow,
 )
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.aiohttp_client import async_create_clientsession
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     SelectOptionDict,
     SelectSelector,
@@ -51,14 +51,11 @@ async def _fetch_archives(
     phone_number: str,
     password: str,
 ) -> list[dict[str, str]]:
-    """用独立的临时会话登录并读取用户编号列表。"""
-    session = async_create_clientsession(hass, verify_ssl=True)
+    """用 Home Assistant 共享会话登录并读取用户编号列表。"""
+    session = async_get_clientsession(hass, verify_ssl=True)
     client = WatergddClient(session, phone_number, password)
-    try:
-        await client.async_login()
-        return await client.async_fetch_archives()
-    finally:
-        await client.async_close()
+    await client.async_login()
+    return await client.async_fetch_archives()
 
 
 def _archive_unique_id(archive_no: str) -> str:
